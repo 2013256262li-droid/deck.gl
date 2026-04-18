@@ -26,6 +26,7 @@ import LayerControls from './components/layer-controls';
 
 import LAYER_CATEGORIES from './examples';
 import Map from './map';
+import * as dataSamples from './data-samples';
 
 import {ink} from '@luma.gl/effects';
 
@@ -217,6 +218,36 @@ export default class App extends PureComponent {
       this._buildLayerNameMap();
     }
     return this.layerNameMap[layerId] || null;
+  }
+
+  _onAutoSelectPoint(pointIndex) {
+    const points = dataSamples.points;
+    if (!points || !points[pointIndex]) return;
+
+    const point = points[pointIndex];
+    const scatterplotExample = LAYER_CATEGORIES['Core Layers - LngLat']?.['ScatterplotLayer'];
+    
+    if (!scatterplotExample) return;
+
+    const layerProps = Object.assign({}, scatterplotExample.props);
+    if (scatterplotExample.getData && !scatterplotExample.props.data) {
+      layerProps.data = scatterplotExample.getData();
+    }
+
+    const layer = new scatterplotExample.layer(layerProps);
+    const layerName = 'ScatterplotLayer';
+
+    this.setState({
+      selected: {
+        object: point,
+        layer: layer,
+        index: pointIndex,
+        coordinate: point.COORDINATES
+      },
+      selectedLayerId: layer.id,
+      selectedObjectIndex: pointIndex,
+      selectedLayerName: layerName
+    });
   }
 
   _onSelectObject(info) {
@@ -750,6 +781,32 @@ export default class App extends PureComponent {
         />
         <div id="control-panel">
           {this._renderSelectionPanel()}
+
+          <div style={{padding: '8px 16px', background: '#e3f2fd', borderBottom: '1px solid #bbdefb'}}>
+            <div style={{fontSize: '11px', color: '#1565c0', marginBottom: '6px', fontWeight: 'bold'}}>
+              🧪 Quick Test Buttons (For Auto-Testing)
+            </div>
+            <div style={{display: 'flex', flexWrap: 'wrap', gap: '4px'}}>
+              <button
+                onClick={() => this._onAutoSelectPoint(0)}
+                style={{padding: '4px 8px', fontSize: '11px', background: '#2196f3', color: 'white', border: 'none', borderRadius: '3px', cursor: 'pointer'}}
+              >
+                Select Point 0
+              </button>
+              <button
+                onClick={() => this._onAutoSelectPoint(1)}
+                style={{padding: '4px 8px', fontSize: '11px', background: '#2196f3', color: 'white', border: 'none', borderRadius: '3px', cursor: 'pointer'}}
+              >
+                Select Point 1
+              </button>
+              <button
+                onClick={() => this._onAutoSelectPoint(2)}
+                style={{padding: '4px 8px', fontSize: '11px', background: '#2196f3', color: 'white', border: 'none', borderRadius: '3px', cursor: 'pointer'}}
+              >
+                Select Point 2
+              </button>
+            </div>
+          </div>
 
           <div style={{textAlign: 'center', padding: '8px 0', background: '#fafafa', borderBottom: '1px solid #e0e0e0'}}>
             <button
