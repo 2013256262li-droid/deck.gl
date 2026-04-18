@@ -23,18 +23,40 @@ h4 {
 }
 
 #layer-info .selected-info {
-  background: rgba(255, 102, 0, 0.9);
+  background: rgba(255, 102, 0, 0.95);
   color: white;
-  padding: 10px 15px;
-  border-radius: 5px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+  border: 2px solid #ff6600;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: #ff6600;
+  }
+  50% {
+    border-color: #ffcc80;
+  }
 }
 
 #layer-info .selected-info h4 {
   color: white;
   margin-top: 0;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.checkbox-selected {
+  background: #fff3e0 !important;
+  box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(255, 102, 0, 0.5) !important;
+}
+
+.checkbox-selected label {
+  color: #e65100 !important;
+  font-weight: bold !important;
 }
 
 #no-token-warning {

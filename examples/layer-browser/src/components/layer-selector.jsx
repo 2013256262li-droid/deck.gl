@@ -10,18 +10,20 @@ const propTypes = {
   examples: PropTypes.object,
   activeExamples: PropTypes.object,
   onToggleLayer: PropTypes.func.isRequired,
-  onUpdateLayer: PropTypes.func.isRequired
+  onUpdateLayer: PropTypes.func.isRequired,
+  selectedLayerName: PropTypes.string
 };
 
 export default class LayerSelector extends PureComponent {
   _renderExampleButton(exampleName, example) {
-    const {activeExamples} = this.props;
+    const {activeExamples, selectedLayerName} = this.props;
 
     const settings = activeExamples[exampleName];
+    const isSelected = selectedLayerName === exampleName;
 
     return (
-      <div key={exampleName}>
-        <div className="checkbox">
+      <div key={exampleName} style={{position: 'relative'}}>
+        <div className={`checkbox ${isSelected ? 'checkbox-selected' : ''}`}>
           <input
             type="checkbox"
             id={exampleName}
@@ -30,16 +32,39 @@ export default class LayerSelector extends PureComponent {
           />
           <label htmlFor={exampleName}>
             <span>{exampleName}</span>
+            {isSelected && (
+              <span
+                style={{
+                  marginLeft: '8px',
+                  fontSize: '11px',
+                  color: '#e65100',
+                  fontWeight: 'bold',
+                  backgroundColor: '#fff3e0',
+                  padding: '2px 6px',
+                  borderRadius: '3px'
+                }}
+              >
+                SELECTED
+              </span>
+            )}
           </label>
         </div>
 
         {settings && (
-          <LayerControls
-            settings={settings}
-            layer={example.layer}
-            propTypes={example.propTypes}
-            onChange={this.props.onUpdateLayer.bind(this, exampleName)}
-          />
+          <div style={{
+            marginLeft: '20px',
+            padding: '8px',
+            backgroundColor: isSelected ? '#fff8e1' : 'transparent',
+            borderLeft: isSelected ? '3px solid #ff9800' : 'none',
+            borderRadius: isSelected ? '0 4px 4px 0' : '0'
+          }}>
+            <LayerControls
+              settings={settings}
+              layer={example.layer}
+              propTypes={example.propTypes}
+              onChange={this.props.onUpdateLayer.bind(this, exampleName)}
+            />
+          </div>
         )}
       </div>
     );
