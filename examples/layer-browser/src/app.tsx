@@ -100,7 +100,11 @@ export default class App extends PureComponent {
       },
 
       enableDepthPickOnClick: false,
-      shakeCamera: false // Shake camera to force rendering every frame
+      shakeCamera: false, // Shake camera to force rendering every frame
+
+      selected: null,
+      selectedLayerId: null,
+      selectedObjectIndex: null
     };
 
     this.mapRef = React.createRef();
@@ -144,8 +148,33 @@ export default class App extends PureComponent {
     this.mapRef.current.pickMultipleObjects({x, y, unproject3D: true});
   }
 
+  _onSelectObject(info) {
+    if (info && info.object && info.layer) {
+      this.setState({
+        selected: info,
+        selectedLayerId: info.layer.id,
+        selectedObjectIndex: info.index
+      });
+    } else {
+      this.setState({
+        selected: null,
+        selectedLayerId: null,
+        selectedObjectIndex: null
+      });
+    }
+  }
+
+  _onClearSelection() {
+    this.setState({
+      selected: null,
+      selectedLayerId: null,
+      selectedObjectIndex: null
+    });
+  }
+
   _renderExampleLayer(example, settings, index) {
     const {layer: Layer, props, getData, initialize, isInitialized} = example;
+    const {selectedLayerId, selectedObjectIndex} = this.state;
 
     if (getData && !props.data) {
       props.data = getData();
@@ -161,7 +190,14 @@ export default class App extends PureComponent {
       modelMatrix: this._getModelMatrix(index, layerProps.coordinateSystem)
     });
 
-    return new Layer(layerProps);
+    const layer = new Layer(layerProps);
+
+    if (selectedLayerId === layer.id && Number.isFinite(selectedObjectIndex)) {
+      layerProps.highlightedObjectIndex = selectedObjectIndex;
+      return new Layer(layerProps);
+    }
+
+    return layer;
   }
 
   /* eslint-disable max-depth */
@@ -275,20 +311,65 @@ export default class App extends PureComponent {
   }
 
   render() {
-    const {settings, activeExamples} = this.state;
+    const {settings, activeExamples, selected} = this.state;
 
     return (
       <div>
         <Map
           ref={this.mapRef}
           layers={this._renderExamples()}
-          onClick={this.state.enableDepthPickOnClick && this._multiDepthPick}
+          onClick={this.state.enableDepthPickOnClick ? this._multiDepthPick : this._onSelectObject}
           views={this._getViews()}
           effects={this._getEffects()}
           settings={settings}
           shakeCamera={this.state.shakeCamera}
+          selected={selected}
         />
         <div id="control-panel">
+          <div
+            style={{
+              padding: '10px 20px',
+              backgroundColor: selected ? '#fff3e0' : '#f5f5f5',
+              borderBottom: '2px solid #e0e0e0'
+            }}
+          >
+            <h4
+              style={{
+                marginTop: 0,
+                marginBottom: '8px',
+                color: selected ? '#e65100' : '#666'
+              }}
+            >
+              Selection Status: {selected ? 'ACTIVE' : 'INACTIVE'}
+            </h4>
+            {selected ? (
+              <div style={{fontSize: '12px', color: '#333'}}>
+                <p style={{margin: '4px 0'}}>
+                  <b>Layer:</b> {selected.layer?.id || 'N/A'}
+                </p>
+                <p style={{margin: '4px 0'}}>
+                  <b>Object Index:</b> {selected.index ?? 'N/A'}
+                </p>
+                <p style={{margin: '4px 0'}}>
+                  <b>Coordinates:</b>{' '}
+                  {selected.coordinate ? `[${selected.coordinate.join(', ')}]` : 'N/A'}
+                </p>
+                <p style={{margin: '8px 0', fontStyle: 'italic', color: '#666'}}>
+                  The selected object is now highlighted on the map using{' '}
+                  <code>highlightedObjectIndex</code>
+                </p>
+              </div>
+            ) : (
+              <div style={{fontSize: '12px', color: '#666'}}>
+                <p style={{margin: '4px 0'}}>
+                  Click on any pickable object on the map to select it.
+                </p>
+                <p style={{margin: '4px 0', fontStyle: 'italic'}}>
+                  <b>Demo:</b> Try enabling "TextLayer" and clicking on a text marker.
+                </p>
+              </div>
+            )}
+          </div>
           <div style={{textAlign: 'center', padding: '5px 0 5px'}}>
             <button onClick={this._onPickObjects}>
               <b>Pick Objects</b>
@@ -302,6 +383,9 @@ export default class App extends PureComponent {
             </button>
             <button onClick={() => this.setState({shakeCamera: !this.state.shakeCamera})}>
               <b>Shake Camera ({this.state.shakeCamera ? 'ON' : 'OFF'})</b>
+            </button>
+            <button onClick={this._onClearSelection}>
+              <b>Clear Selection</b>
             </button>
           </div>
           <LayerControls

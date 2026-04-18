@@ -166,7 +166,7 @@ export default class DeckMap extends PureComponent {
             _onMetrics={this._onMetrics}
             interleaved={interleaved}
           />
-          <LayerInfo hovered={hoveredItem} clicked={clickedItem} queried={queriedItems} />
+          <LayerInfo hovered={hoveredItem} clicked={clickedItem} queried={queriedItems} selected={this.props.selected} />
         </Map>
       </div>
     );
