@@ -167,3 +167,221 @@ h4 {
 	background: #40bf00;
 	opacity: 1;
 }
+
+.preset-manager {
+  border: groove 2px #fff;
+  border-left: none;
+  border-right: none;
+  padding: 8px 0;
+}
+
+.preset-manager h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.preset-manager h5 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+.preset-save-section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.preset-name-input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.save-preset-btn {
+  padding: 6px 12px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.save-preset-btn:hover {
+  background: #3a7bc8;
+}
+
+.preset-list-section {
+  margin-bottom: 12px;
+}
+
+.preset-list {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.preset-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.preset-item:last-child {
+  border-bottom: none;
+}
+
+.preset-item:hover {
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.preset-name {
+  flex: 1;
+  cursor: pointer;
+  font-weight: 500;
+  color: #333;
+}
+
+.preset-name:hover {
+  color: #4a90d9;
+}
+
+.preset-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.preset-action-btn {
+  padding: 4px 8px;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.preset-action-btn:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+}
+
+.preset-actions-section {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-btn,
+.reset-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.share-btn {
+  background: #2ecc71;
+  color: white;
+}
+
+.share-btn:hover {
+  background: #27ae60;
+}
+
+.reset-btn {
+  background: #e74c3c;
+  color: white;
+}
+
+.reset-btn:hover {
+  background: #c0392b;
+}
+
+.share-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.share-modal {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.share-modal h5 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #333;
+}
+
+.share-url-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.share-url-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.copy-btn {
+  padding: 8px 16px;
+  background: #4a90d9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.copy-btn:hover {
+  background: #3a7bc8;
+}
+
+.share-note {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.close-modal-btn {
+  width: 100%;
+  padding: 8px 16px;
+  background: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.close-modal-btn:hover {
+  background: #7f8c8d;
+}

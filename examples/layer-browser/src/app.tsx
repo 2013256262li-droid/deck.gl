@@ -23,11 +23,20 @@ import {Matrix4} from '@math.gl/core';
 
 import LayerSelector from './components/layer-selector';
 import LayerControls from './components/layer-controls';
+import PresetManager from './components/preset-manager';
 
 import LAYER_CATEGORIES from './examples';
 import Map from './map';
 
 import {ink} from '@luma.gl/effects';
+
+import {
+  getDefaultState,
+  getURLState,
+  updateURLWithState,
+  clearURLState,
+  mergeWithDefaultState
+} from './utils/preset-utils';
 
 const AMBIENT_LIGHT = new AmbientLight({
   color: [255, 255, 255],
@@ -74,42 +83,46 @@ export default class App extends PureComponent {
     super(props);
     autobind(this);
 
-    this.state = props.state || {
-      activeExamples: {
-        ScatterplotLayer: true
-      },
-      settings: {
-        shadow: false,
-        postProcessing: false,
-        orthographic: false,
-        multiview: false,
-        infovis: false,
-        useDevicePixels: true,
-        pickingRadius: 0,
-        drawPickingColors: false,
-        interleaved: true,
-
-        // Model matrix manipulation
-        separation: 0,
-        rotationZ: 0,
-        rotationX: 0
-
-        // immutable: false,
-        // Effects are experimental for now. Will be enabled in the future
-        // effects: false,
-      },
-
-      enableDepthPickOnClick: false,
-      shakeCamera: false // Shake camera to force rendering every frame
-    };
+    const initialState = this._getInitialState();
+    this.state = props.state || initialState;
 
     this.mapRef = React.createRef();
+  }
+
+  _getInitialState() {
+    const urlState = getURLState();
+    if (urlState) {
+      return mergeWithDefaultState(urlState);
+    }
+    return getDefaultState();
+  }
+
+  componentDidMount() {
+    const urlState = getURLState();
+    if (urlState) {
+      updateURLWithState(this.state);
+    }
   }
 
   componentDidUpdate(prevProps, prevState) {
     if (prevState !== this.state) {
       this.props.onStateChange(this.state);
+      updateURLWithState(this.state);
     }
+  }
+
+  _onLoadPreset(preset) {
+    const newState = mergeWithDefaultState({
+      activeExamples: preset.activeExamples,
+      settings: preset.settings
+    });
+    this.setState(newState);
+  }
+
+  _onReset() {
+    const defaultState = getDefaultState();
+    this.setState(defaultState);
+    clearURLState();
   }
 
   _getSize() {
@@ -304,6 +317,11 @@ export default class App extends PureComponent {
               <b>Shake Camera ({this.state.shakeCamera ? 'ON' : 'OFF'})</b>
             </button>
           </div>
+          <PresetManager
+            currentState={this.state}
+            onLoadPreset={this._onLoadPreset}
+            onReset={this._onReset}
+          />
           <LayerControls
             title="Common Settings"
             settings={settings}
