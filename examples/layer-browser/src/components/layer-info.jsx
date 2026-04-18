@@ -15,10 +15,18 @@ export default class LayerInfo extends PureComponent {
   }
 
   render() {
-    const {hovered, clicked, queried} = this.props;
+    const {hovered, clicked, queried, selected} = this.props;
 
     return (
       <div id="layer-info">
+        {selected && selected.object && (
+          <div className="selected-info">
+            <h4 style={{color: '#ff6600'}}>Selected</h4>
+            <span>
+              Layer: {selected.layer.id} | Index: {selected.index} | Object: {this._infoToString(selected)}
+            </span>
+          </div>
+        )}
         {hovered && hovered.object && (
           <div>
             <h4>Hover</h4>
